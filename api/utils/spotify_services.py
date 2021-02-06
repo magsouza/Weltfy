@@ -1,5 +1,5 @@
-import json
-import requests
+import json, requests, base64
+from flask import session
 
 
 SPOTIFY_API_BASE_URL = 'https://api.spotify.com'
@@ -27,7 +27,7 @@ CLIENT_ID = config['id']
 CLIENT_SECRET = config['secret']
 
 # server side parameter
-REDIRECT_URI = 'http://127.0.0.1:5000/callback/'
+REDIRECT_URI = 'http://localhost:8081/redirect/'
 SCOPE = 'playlist-modify-public user-read-private user-read-email'
 
 auth_query_parameters = {
@@ -63,7 +63,8 @@ def authorize(auth_token):
     access_token = response_data["access_token"]
 
     # use the access token to access Spotify API
-    auth_header = {"Authorization": "Bearer {}".format(access_token)}
+    auth_header = {"Authorization": f"Bearer {access_token}"}
+    session['auth_header'] = auth_header
     return auth_header
 
 
