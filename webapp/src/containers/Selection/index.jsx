@@ -1,16 +1,19 @@
 import React, { useState } from 'react';
-import queryString from 'query-string';
+import { Redirect } from 'react-router-dom';
 import countries from '../../assets/jsons/spotify_countries.json'
 
-function Selection(props) {
+function Selection() {
     
+    const code = localStorage.getItem('code')
+
     const [country, setCountry] = useState('')
-    const token = queryString.parse(props.location.search).code
+    const [playlistUrl, setPlaylistUrl] = useState('')
+    const [isDone, setIsDone] = useState(false)
     
     function handleSubmit(event) {
         event.preventDefault()
 
-        fetch('/playlist', {
+        fetch('http://localhost:5000/playlist', {
             method:'POST',
             cache:'no-cache',
             headers:{
@@ -18,11 +21,22 @@ function Selection(props) {
             },
             body: JSON.stringify({
                 'country': country,
-                'token': token
+                'code': code
             })
         }).then(response => response.json()).then(data => {
-            console.log(data.url) // to do!
+            setPlaylistUrl(data.url)
+            setIsDone(true)
         })
+    }
+
+    if (isDone) {
+        return (
+            <Redirect to={{
+                    pathname: "/playlist",
+                    state: { url: playlistUrl }
+            }}
+            />
+        )
     }
 
     return (
