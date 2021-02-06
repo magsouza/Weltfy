@@ -82,7 +82,7 @@ CREATE_PLAYLIST = f'{SPOTIFY_API_URL}/users'
 
 
 def create_playlist(auth_header, country):
-    title = "Weltfy: Top local tracks from " + country
+    title = f"Top local tracks from {country} by Welty"
     username = get_username(auth_header)
     url = f'{CREATE_PLAYLIST}/{username}/playlists'
     request_body = json.dumps({"name": title})

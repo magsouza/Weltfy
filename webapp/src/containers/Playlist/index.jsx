@@ -4,7 +4,7 @@ function Playlist(props) {
 
     return (
         <div>
-            <a href={props.location.state.url}>Veja a playlist aqui</a>      
+            Listen to your playlist <a href={props.location.state.url}>here!</a>      
         </div>
     );
 }
