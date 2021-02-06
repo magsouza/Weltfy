@@ -1,3 +1,4 @@
 pandas
 flask
 wikipedia
+flask-cors

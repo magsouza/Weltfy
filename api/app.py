@@ -1,7 +1,10 @@
 from flask import Flask
+from flask_cors import CORS
 
 app = Flask(__name__)
-app.secret_key = ""
+app.secret_key = "lalalala"
+app.config["CORS_HEADERS"] = "Content-Type"
+CORS(app)
 
 from routes import *
 
