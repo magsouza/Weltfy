@@ -5,6 +5,7 @@ import './App.css';
 import Login from './Login';
 import Selection from './Selection'
 import Playlist from './Playlist'
+import Redirecting from './Redirecting'
 
 class App extends Component {
   
@@ -20,6 +21,7 @@ class App extends Component {
           <Switch>
             <Route path="/playlist" component={Playlist} />
             <Route path="/selection" component={Selection}/>
+            <Route path="/redirect" component={Redirecting} />
             <Route exact path="/" component={Login}/>
           </Switch>
 
