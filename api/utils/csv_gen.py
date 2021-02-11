@@ -1,4 +1,4 @@
-import requests, pandas, json
+import requests, pandas
 from io import StringIO
 from utils.nation import get_nation, get_code
 
