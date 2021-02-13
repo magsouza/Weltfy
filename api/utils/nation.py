@@ -90,6 +90,8 @@ def filter_suffixes(summary):
             sfx.append(word)
         elif word.endswith('an'):
             sfx.append(word)
+        elif word.endswith('iss'):
+            sfx.append(word)
 
     return sfx
 
